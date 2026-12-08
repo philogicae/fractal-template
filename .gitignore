@@ -29,4 +29,8 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
-.playwright-*
+.playwright
+.playwright-*/
+test-results/
+playwright-report/
+blob-report/

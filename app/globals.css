@@ -215,6 +215,32 @@ html.dark {
 }
 
 /* ============================================
+   BASE STYLES
+   ============================================ */
+
+html {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--color-text-primary);
+  min-height: 100dvh;
+}
+
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--color-bg-primary);
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================
    Light Mode Overrides
    ============================================ */
 
@@ -256,32 +282,6 @@ html:not(.dark) {
   /* Light mode heading gradient override */
   --color-heading-gradient-start: var(--color-amber);
   --color-heading-gradient-end: var(--color-azure);
-}
-
-/* ============================================
-   BASE STYLES
-   ============================================ */
-
-html {
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  color: var(--color-text-primary);
-  min-height: 100dvh;
-}
-
-body {
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  background: var(--color-bg-primary);
-}
-
-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
 }
 
 /* ============================================
