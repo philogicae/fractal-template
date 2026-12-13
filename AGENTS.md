@@ -44,7 +44,7 @@ Keep unless you have a reason to drop them:
 
 ## Setup
 
-Requirements: Node.js 26+, pnpm 12+. The CI and Dockerfile pin Node 26 and pnpm 12.26.0.
+Requirements: Node.js 26+, pnpm 12+. The CI and Dockerfile pin Node 26 and pnpm 12.29.0.
 
 ```bash
 pnpm dev           # Turbopack, 0.0.0.0:3000
@@ -218,6 +218,7 @@ CSS variables live in `app/globals.css`. [`DESIGN.md`](./DESIGN.md) documents th
 - `next-themes` via `app/providers.tsx` (`attribute="class"`, `defaultTheme="dark"`, `enableSystem={false}`, `disableTransitionOnChange`), persisted in `localStorage` (`theme`).
 - `ThemeToggle` uses `resolvedTheme` + `setTheme`; `useIsClient()` avoids hydration branching.
 - `html` / `html.dark` backgrounds match the first paint (no flash). Dark is always the default; `prefers-color-scheme` is never consulted.
+- The header and footer are **bar-less**: `relative` rows directly on the page canvas, with no background, border, shadow, or sticky pill. Glass treatments are reserved for floating popovers (language and mobile menus). Keep these layout classes out of `globals.css` - components own them.
 - Animations (`fade-in-up`, `fade-in`) and the `prefers-reduced-motion` override live in `globals.css`.
 
 ## Utilities
@@ -236,7 +237,8 @@ import { useIsClient } from "@utils/hydration"
 ## Performance
 
 - Server Components by default; small client boundaries.
-- `memo()` / `useCallback` / `useMemo` only for measured cost - not for zero-prop or stable-prop components.
+- `memo()` / `useCallback` / `useMemo` only for measured cost - not for zero-prop or stable-prop components. Stable menu toggle/close callbacks in `Navbar` and `LanguageSwitcher` qualify: `useClickOutside` subscribes once per open state instead of per render.
+- Inter is preloaded (all UI text); IBM Plex Mono is not (`preload: false`) because it only serves below-the-fold technical payloads. Logo `sizes` must match its rendered box widths.
 - Select Zustand state with a selector.
 - `next.config.mjs`: standalone output (off Vercel), `optimizePackageImports` (HeroUI), AVIF/WebP with a strict image CSP, compression, 1-week `/images` + `/fonts` caching, 6 security headers. No page-level CSP - add one if needed.
 - `Dockerfile`: multi-stage, standalone bundle, non-root user, `HEALTHCHECK`.

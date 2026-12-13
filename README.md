@@ -4,7 +4,7 @@
 [![pnpm](https://img.shields.io/badge/pnpm-12%2B-blue)](https://pnpm.io)
 [![Actions status](https://github.com/philogicae/fractal-template/actions/workflows/ci-cd.yml/badge.svg?cache-control=no-cache)](https://github.com/philogicae/fractal-template/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/philogicae/fractal-template)
+[![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-6E56CF)](https://deepwiki.com/philogicae/fractal-template)
 
 A modern Next.js template with HeroUI, Tailwind CSS, TypeScript, Biome, and a provider-based i18n layer.
 

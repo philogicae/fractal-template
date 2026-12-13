@@ -4,7 +4,7 @@
 
 **Theme:** dark + light variants
 
-A sophisticated interface with two distinct personalities. In dark mode, pitch black creates an immersive, professional command center canvas punctuated by neon lime and cyan accents - high contrast, high energy, developer-tool aesthetic. In light mode, sky white provides a fresh, airy background; the navbar carries a soft sky-to-azure wash (Sky White → Cloud Light → Azure Mist) anchored by turquoise accents. Both modes share Inter typography (static weights, tight tracking) and compact 6px-radius components.
+A sophisticated interface with two distinct personalities. In dark mode, pitch black creates an immersive, professional command center canvas punctuated by neon lime and cyan accents - high contrast, high energy, developer-tool aesthetic. In light mode, sky white provides a fresh, airy background anchored by turquoise accents. Header, content, and footer sit directly on one continuous canvas: there are no top or bottom bars. Both modes share Inter typography (static weights, tight tracking) and compact 6px-radius components.
 
 ## Tokens - Colors
 
@@ -45,10 +45,6 @@ A sophisticated interface with two distinct personalities. In dark mode, pitch b
 | Azure       | `#0ea5e9` | `--color-azure`       | **Secondary accent** - morning sky, gradient partner             |
 | Coral Soft  | `#fda4af` | `--color-coral-soft`  | Soft sunset accents, decorative highlights                       |
 | Sand Warm   | `#fde68a` | `--color-sand-warm`   | Warm sandy highlights, warning tints                             |
-
-### Navbar Wash - Light Mode
-
-The light-mode navbar is a soft cool wash at 100deg (see `html:not(.dark) header` in `globals.css`): Sky White → Cloud Light → Azure Mist. Logo/nav text renders in Deep Ocean for contrast; no dedicated gradient tokens are used.
 
 ### Heading Gradient Tokens
 
@@ -167,8 +163,8 @@ The light-mode navbar is a soft cool wash at 100deg (see `html:not(.dark) header
 | Section gap    | 24px   | `--section-gap`          |
 | Card padding   | 12px   | `--card-padding`         |
 | Page max-width | 1200px | `--page-max-width`       |
-| Navbar height  | 48px   | `--navbar-height`        |
-| Navbar mobile  | 44px   | `--navbar-height-mobile` |
+| Navbar height  | 56px   | `--navbar-height`        |
+| Navbar mobile  | 52px   | `--navbar-height-mobile` |
 
 ### Border Radius
 
@@ -210,23 +206,23 @@ The light-mode navbar is a soft cool wash at 100deg (see `html:not(.dark) header
 | focus      | `rgba(6, 182, 212, 0.3) 0px 0px 0px 2px`          | `--shadow-focus`      |
 | halo-color | `rgba(0, 0, 0, 0.3)`                              | `--shadow-halo-color` |
 
-> **Usage note:** only `--shadow-xl` is currently consumed (Navbar pill). `--shadow-sm`, `--shadow-md`, `--shadow-subtle`, `--shadow-subtle-2`, `--shadow-subtle-3`, `--shadow-input`, `--shadow-focus`, and `--shadow-halo-color` are defined but currently unconsumed - they are available for customizers. In particular, `--shadow-focus` is **not** the active focus treatment: focus is handled by the global `:focus-visible` outline (see [Accessibility](#accessibility)). The light-mode logo halo is a CSS `filter: invert(1)` (`.logo-halo`), not `--shadow-halo-color`.
+> **Usage note:** no shadow token is currently consumed. `--shadow-xl` was the old Navbar pill shadow; floating popovers now use Tailwind `shadow-xl` directly so the header and footer stay bar-less. `--shadow-sm`, `--shadow-md`, `--shadow-subtle`, `--shadow-subtle-2`, `--shadow-subtle-3`, `--shadow-input`, `--shadow-focus`, and `--shadow-halo-color` are defined but currently unconsumed - they are available for customizers. In particular, `--shadow-focus` is **not** the active focus treatment: focus is handled by the global `:focus-visible` outline (see [Accessibility](#accessibility)). The light-mode logo is a CSS filter (`.logo-halo`), not `--shadow-halo-color`.
 
 ---
 
 ## Components
 
-### Navbar
+### Header (Bar-less)
 
 **Role:** Top-level navigation - logo, nav links, language switcher, theme toggle, mobile menu
 
-- Floating pill: `sticky top-3 z-50 mx-3 sm:mx-4 md:mx-6 rounded-lg shadow-(--shadow-xl)`, `border` `--color-border-default`, solid `--color-bg-primary` in dark mode
-- **Light mode:** the pill carries a soft sky-to-azure wash (Sky White → Cloud Light → Azure Mist, 100deg, see `html:not(.dark) header`); logo/nav text becomes deep-ocean
-- Height: `--navbar-height` (desktop) / `--navbar-height-mobile` (mobile); padding `px-3 sm:px-4 md:px-6`
-- Hover rule: nav links and the lang switcher get a surface fill with primary text (`--color-bg-surface` / `--color-text-primary`); the theme toggle inverts to `--color-pitch-black` / `--color-ghost-white`
-- Mobile menu: absolute dropdown below the pill (`top-[calc(100%+8px)] right-0`, `rounded-(--radius-cards)`, `bg-secondary`, `shadow-lg`, `z-50`); dismisses on outside click and `Escape`
+- `.site-header` equivalent: `relative z-40 w-full` with **no** background, border, shadow, or sticky pill - it sits directly on the page canvas
+- Height: `--navbar-height` (56px desktop) / `--navbar-height-mobile` (52px mobile); row padding `px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3`
+- Nav links: `text-xs font-medium tracking-[-0.13px]`, transparent hit targets with `rounded-md`; **active** = primary text plus a 1px `--color-accent-primary` underline (`after:` pseudo-element); inactive = `--color-text-muted` with a soft surface hover
+- A thin vertical hairline (`h-3.5 w-px bg-(--color-border-default)/60`) separates the desktop nav from the controls
+- Mobile menu: frosted popover anchored below the header (`top-[calc(100%+4px)]`, right-aligned to the row padding), `bg-(--color-bg-elevated)/92 backdrop-blur-xl`, `border-(--color-border-default)/80`, `rounded-lg shadow-xl`, `z-50`; active rows use an accent-tinted surface and dismisses on outside pointer, trigger toggle, or `Escape`
 
-**Logo** (`globals.css`): the `logo.gif` mark is white-on-transparent. It renders untouched in dark mode; in light mode CSS `invert(1)` flips the glyph dark so it reads against the light navbar wash (matching the deep-ocean nav text).
+**Logo** (`globals.css`): the `logo.gif` mark is white-on-transparent. It renders untouched in dark mode; in light mode a CSS filter (`brightness(0.5) sepia(1) saturate(4) hue-rotate(188deg) brightness(0.32)`) renders it as deep-ocean ink on the Sky White canvas. The logo box is 24px → 28px → 32px across breakpoints and `sizes` matches those widths.
 
 ### Primary Action Button (Filled)
 
@@ -242,20 +238,20 @@ Light mode: Background `--color-accent-primary` (Turquoise, `#06b6d4`), text `--
 
 **Role:** Navigation and secondary actions
 
-Nav links (`app/layout/Navbar.tsx`): `text-xs font-medium tracking-[-0.13px]`, transparent background, text `--color-text-muted`, radius `--radius-tags` (2px), explicit `px-3 py-1.5` (mobile compact variant: `px-2 py-1.5`). Hover classes declare a solid inverse fill (`hover:bg-(--color-pitch-black)` / `dark:hover:bg-(--color-ghost-white)` with swapped text), but the `header nav a:hover` rules in `globals.css` (higher specificity) resolve hover to a **surface fill**: `--color-bg-surface` background with `--color-text-primary` text in both modes. Active link: `bg-(--color-bg-surface) text-(--color-text-primary)`. The standalone ghost CTA (`app/page.tsx`) uses `px-4`, text-secondary, and fills with `--color-bg-surface` on hover. The theme toggle hover instead inverts to a pitch-black/ghost-white swap in light mode (and the inverse in dark).
+Nav links (`app/layout/Navbar.tsx`): `text-xs font-medium tracking-[-0.13px]`, transparent background, text `--color-text-muted`, radius `rounded-md`, explicit `px-2.5 py-1.5` (mobile full-width variant: `px-3 py-2`). Hover: `--color-bg-surface` at 60% opacity with `--color-text-primary` text. Active link: `--color-text-primary` plus a 1px `--color-accent-primary` underline (mobile: accent-tinted surface). No CSS override block is needed - the component classes are the single source of truth. The standalone ghost CTA (`app/page.tsx`) uses `px-4`, text-secondary, and fills with `--color-bg-surface` on hover.
 
 ### Dropdown Menus (Language & Mobile)
 
 **Role:** Floating menus that overlay content without pushing page elements
 
-- **Position:** Absolute, floating over content (`absolute top-[calc(100%+8px)] right-0`)
-- **Background:** `--color-bg-secondary` (graphite in dark, cloud-light in light)
-- **Border:** 1px solid `--color-border-default`
-- **Border radius:** `--radius-cards` (6px)
-- **Shadow:** Tailwind `shadow-lg` (not a design token)
+- **Position:** Absolute, floating over content (`absolute top-[calc(100%+8px)] right-0`; mobile menu `top-[calc(100%+4px)]`, right-aligned to the header row padding)
+- **Surface:** frosted glass - `bg-(--color-bg-elevated)/92` with `backdrop-blur-xl`
+- **Border:** `border-(--color-border-default)/80`
+- **Border radius:** `rounded-lg`
+- **Shadow:** Tailwind `shadow-xl`
 - **Z-index:** 50 to overlay other content
-- **Minimum width:** 160px (lang), 200px (mobile)
-- **Spacing:** 8px gap from trigger (`top-[calc(100%+8px)]`)
+- **Minimum width:** `min-w-44` (lang), `min-w-50` (mobile)
+- **Active item:** accent-tinted surface (`bg-(--color-accent-primary)/10`) with primary text; inactive items use `--color-text-secondary` with a surface hover
 
 **Click-outside behavior:** Menus close when clicking anywhere on the page - including the navbar/topbar - except inside the dropdown menu itself or its trigger, and close on `Escape`. Implemented via the `useClickOutside` hook (pass both panel and trigger ids).
 
@@ -263,10 +259,10 @@ Nav links (`app/layout/Navbar.tsx`): `text-xs font-medium tracking-[-0.13px]`, t
 
 **Role:** Sun/moon icon for dark/light mode switching
 
-- **Default color:** `--color-accent-primary` (neon lime in dark, turquoise in light)
-- **Dark mode hover:** `--color-text-primary` background (white) with `--color-bg-primary` icon (black)
-- **Light mode hover:** `--color-text-primary` background (black) with `--color-bg-primary` icon (white)
-- **Size:** 6x6 (mobile), 8x8 (desktop) rounded button
+- **Default color:** `--color-text-muted`, quiet on the canvas
+- **Hover:** `--color-accent-primary` icon on a `--color-bg-surface/70` fill
+- **Size:** 8x8 `rounded-md` button in both breakpoints
+- **Sibling controls:** the language switcher and mobile menu trigger share the same muted-icon, soft-surface-hover treatment
 
 ### Default Card
 
@@ -312,10 +308,10 @@ The only badge pattern in the codebase is `StatusBadge` (below). `--radius-badge
 Custom classes defined in `globals.css`:
 
 - **Typography utilities** (`.text-caption`, `.text-body`, `.text-body-sm`, `.text-heading`, `.text-heading-lg`): apply the type-scale tokens (size + line-height + tracking). Currently **unused** - components apply sizes with Tailwind classes instead; available for customizers.
-- **`.logo-halo`**: wraps the white-on-transparent `logo.gif`. Untouched in dark mode; in light mode the image is flipped with `filter: invert(1)` so it reads against the light navbar wash. Used by the Navbar. (Despite the name, it does not use `--shadow-halo-color`.)
+- **`.logo-halo`**: wraps the white-on-transparent `logo.gif`. Untouched in dark mode; in light mode a CSS filter renders it as deep-ocean ink so it reads on the Sky White canvas. Used by the Navbar. (Despite the name, it does not use `--shadow-halo-color`.)
 - **`.text-transparent`** (`-webkit-text-fill-color: transparent`): helper for gradient text. Currently unused.
 - **`.heading-accent-gradient`**: 90deg `--color-heading-gradient-start` → `--color-heading-gradient-end` clipped to text. Used by the landing page hero heading.
-- **Header/footer hairlines**: `header::after` and `footer::after` draw a 1px horizontal gradient edge (transparent → `--color-border-default` → transparent, opacity 0.6 header / 0.4 footer). Undocumented decorative edges between navbar/page and page/footer.
+- **Header/footer**: no pseudo-element separators. Both are bar-less and sit directly on the canvas; do not add `header::after` / `footer::after` hairlines.
 
 ## Animations
 
@@ -364,7 +360,7 @@ Keyframes and animation helpers in `globals.css`:
 
 This is a template: the token set intentionally ships complete so customizers have a full system out of the box. Some tokens are currently unconsumed by app code and are available for new components:
 
-- **Shadows:** `--shadow-sm`, `--shadow-md`, `--shadow-subtle`, `--shadow-subtle-2`, `--shadow-subtle-3`, `--shadow-input`, `--shadow-focus`, `--shadow-halo-color` (see the shadow usage note above; the light-mode logo halo is `filter: invert(1)`, not `--shadow-halo-color`).
+- **Shadows:** `--shadow-sm`, `--shadow-md`, `--shadow-subtle`, `--shadow-subtle-2`, `--shadow-subtle-3`, `--shadow-input`, `--shadow-focus`, `--shadow-halo-color` (see the shadow usage note above; the light-mode logo is a CSS filter on `.logo-halo`, not `--shadow-halo-color`).
 - **Colors:** `--color-void`, `--color-electric-violet`, `--color-hot-pink`, `--color-sand-pale`, `--color-coral-soft`, `--color-sand-warm`, `--color-accent-hover`, `--color-text-tertiary`, `--color-border-input` are unconsumed by app components (the `skill.md` route's embedded stylesheet references some of them, but that stylesheet is scoped to the skill page - see below).
 - **Spacing & layout:** the `--spacing-*` scale and `--element-gap`, `--section-gap`, `--card-padding`, `--page-max-width` (components use Tailwind spacing utilities directly; `--navbar-height`/`--navbar-height-mobile` are consumed by the Navbar).
 - **Radius:** `--radius-pill`, `--radius-badges`, `--radius-default`.
@@ -382,7 +378,7 @@ This is a template: the token set intentionally ships complete so customizers ha
 - Use Pitch Black (`#08090a`) for dark mode page background - professional, pro feel
 - Use Sky White (`#f0f9ff`) for light mode page background - light blue sky, Mediterranean morning
 - Apply **paired accents** - Lime + Cyan for dark mode, Turquoise + Azure for light mode
-- Use the cool sky-to-azure wash in the light mode navbar: Sky White → Cloud Light → Azure Mist
+- Keep the header and footer bar-less: no background, border, shadow, or sticky pill
 - Layer surfaces for depth using the 4-level hierarchy with subtle color tints
 - Use Inter with tight letter-spacing (-0.22px for display, -0.13px for body)
 - Maintain 6px default radius (cards, buttons, inputs), 2px tags, 4px badges
@@ -541,8 +537,8 @@ This is a template: the token set intentionally ships complete so customizers ha
   --section-gap: 24px;
   --card-padding: 12px;
   --page-max-width: 1200px;
-  --navbar-height: 48px;
-  --navbar-height-mobile: 44px;
+  --navbar-height: 56px;
+  --navbar-height-mobile: 52px;
 
   /* Border Radius */
   --radius-pill: 9999px;

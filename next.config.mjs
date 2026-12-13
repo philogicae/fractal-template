@@ -10,6 +10,13 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
   devIndicators: false,
+  // Do not let `next dev` inject/generate the Next.js agent block into
+  // AGENTS.md - docs are hand-maintained in this template.
+  agentRules: false,
+  // `pnpm dev` binds 0.0.0.0, so inspecting it via 127.0.0.1 is a
+  // cross-origin dev request. Allow the loopback IP explicitly; otherwise
+  // Turbopack blocks its HMR client and the page never hydrates.
+  allowedDevOrigins: ["127.0.0.1"],
 
   // Image optimization.
   //
@@ -45,6 +52,8 @@ const nextConfig = {
   // Experimental features for performance
   experimental: {
     optimizePackageImports: ["@heroui/react", "@heroui/styles"],
+    // Keep CLI upgrade reminders from rewriting AGENTS.md.
+    agentUpgrade: false,
   },
 
   compiler: {

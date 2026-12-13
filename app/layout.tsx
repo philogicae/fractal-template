@@ -30,7 +30,10 @@ const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   weight: ["400", "500"],
-  preload: true,
+  // Mono is only used by technical payloads in the playground/error views,
+  // below the fold. Preloading it triggers "preloaded but not used" warnings;
+  // load it on demand instead.
+  preload: false,
   display: "swap",
   adjustFontFallback: true,
 })

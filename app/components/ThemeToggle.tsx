@@ -54,10 +54,8 @@ function MoonIcon({ className }: { className?: string }): React.ReactElement {
  * class application, localStorage persistence, and pre-hydration FOUC
  * prevention.
  *
- * Styling respects template design system:
- * - Dark mode: Neon lime accent for sun, cyan for moon
- * - Light mode: Turquoise accent
- * - Hover: text-primary bg + bg-primary icon (swapped colors)
+ * Bar-less canvas control: muted icon that warms to primary text and a soft
+ * surface on hover, with no boxed border or shadow.
  */
 export function ThemeToggle(): React.ReactElement {
   const { resolvedTheme, setTheme } = useTheme()
@@ -79,14 +77,13 @@ export function ThemeToggle(): React.ReactElement {
       aria-label={label}
       className={cn(
         "theme-toggle",
-        "inline-flex items-center justify-center h-6 w-6 sm:h-8 sm:w-8 min-w-0 rounded-lg",
-        "text-(--color-accent-primary)",
-        "transition-colors",
-        "dark:hover:bg-(--color-ghost-white) dark:hover:text-(--color-pitch-black)",
-        "hover:bg-(--color-pitch-black) hover:text-(--color-ghost-white)"
+        "inline-flex items-center justify-center h-8 w-8 rounded-md",
+        "text-(--color-text-muted) hover:text-(--color-accent-primary)",
+        "hover:bg-(--color-bg-surface)/70",
+        "transition-colors cursor-pointer"
       )}
     >
-      <Icon className="w-3 h-3 sm:w-4 sm:h-4" />
+      <Icon className="w-4 h-4" />
     </button>
   )
 }

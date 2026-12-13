@@ -5,8 +5,9 @@ import { siteConfig } from "@config/site"
 import { useDict } from "@i18n/LocaleProvider"
 
 /**
- * Shared site footer with meta links. Left side shows copyright,
- * right side shows credits link + social icons (GitHub, X).
+ * Bar-less site footer with meta links. Left side shows copyright and
+ * credits, right side shows social icons (GitHub, X). Sits directly on
+ * the page canvas: no background, border, or backdrop blur.
  *
  * Client Component so the footer label can be read from the active
  * dictionary via `useDict()`.
@@ -17,16 +18,16 @@ export function Footer({ year }: { year: number }): React.ReactElement {
   const x = siteConfig.social.find((s) => s.label === "X")
 
   return (
-    <footer className="relative bg-(--color-bg-primary)/60 backdrop-blur-sm">
-      <Container size="full" className="py-1 sm:py-1.5 md:py-2">
-        <div className="flex items-center justify-between gap-2 text-[9px] sm:text-[11px] md:text-xs text-(--color-text-muted)">
-          <div className="flex items-center gap-1.5 sm:gap-2 md:gap-3">
+    <footer className="relative z-10 w-full">
+      <Container size="full" className="pt-1 pb-1.5 sm:pb-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] sm:text-xs text-(--color-text-muted)">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
             <span>
               &copy; {year} {siteConfig.author}
             </span>
-          </div>
-
-          <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
+            <span aria-hidden="true" className="opacity-50">
+              ·
+            </span>
             <a
               href={siteConfig.url}
               target="_blank"
@@ -52,17 +53,20 @@ export function Footer({ year }: { year: number }): React.ReactElement {
               </svg>
               <span>{dict.footer.credits}</span>
             </a>
+          </div>
+
+          <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
             <a
               href={github?.href ?? "#"}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-(--color-text-primary) transition-colors p-0.5"
+              className="p-1 rounded-md hover:text-(--color-text-primary) hover:bg-(--color-bg-surface)/60 transition-colors"
             >
               <span className="sr-only">{github?.label ?? "GitHub"}</span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="11"
-                height="11"
+                width="13"
+                height="13"
                 viewBox="0 0 24 24"
                 fill="currentColor"
                 aria-hidden="true"
@@ -74,13 +78,13 @@ export function Footer({ year }: { year: number }): React.ReactElement {
               href={x?.href ?? "#"}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-(--color-text-primary) transition-colors p-0.5"
+              className="p-1 rounded-md hover:text-(--color-text-primary) hover:bg-(--color-bg-surface)/60 transition-colors"
             >
               <span className="sr-only">{x?.label ?? "X"}</span>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="11"
-                height="11"
+                width="13"
+                height="13"
                 viewBox="0 0 24 24"
                 fill="currentColor"
                 aria-hidden="true"

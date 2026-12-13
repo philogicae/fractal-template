@@ -9,7 +9,7 @@ import { useClickOutside } from "@utils/click-outside"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useState } from "react"
+import { useCallback, useState } from "react"
 
 const navLinks = siteConfig.nav
 
@@ -38,15 +38,19 @@ function NavLink({
   onClick,
   mobile = false,
 }: NavLinkProps): React.ReactElement {
-  const className = [
-    mobile
-      ? "px-2 py-1.5 rounded-(--radius-tags)"
-      : "px-3 py-1.5 rounded-(--radius-tags)",
-    "text-xs font-medium transition-colors tracking-[-0.13px]",
-    isActive
-      ? "bg-(--color-bg-surface) text-(--color-text-primary)"
-      : "text-(--color-text-muted) hover:text-(--color-ghost-white) hover:bg-(--color-pitch-black) dark:hover:bg-(--color-ghost-white) dark:hover:text-(--color-pitch-black)",
-  ].join(" ")
+  const className = mobile
+    ? [
+        "block w-full px-3 py-2 rounded-md text-xs font-medium transition-colors tracking-[-0.13px]",
+        isActive
+          ? "bg-(--color-accent-primary)/10 text-(--color-text-primary)"
+          : "text-(--color-text-muted) hover:text-(--color-text-primary) hover:bg-(--color-bg-surface)/60",
+      ].join(" ")
+    : [
+        "relative inline-flex items-center px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors duration-200 tracking-[-0.13px]",
+        isActive
+          ? "text-(--color-text-primary) after:content-[''] after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-px after:bg-(--color-accent-primary)"
+          : "text-(--color-text-muted) hover:text-(--color-text-primary) hover:bg-(--color-bg-surface)/60",
+      ].join(" ")
 
   if (external) {
     return (
@@ -56,7 +60,12 @@ function NavLink({
     )
   }
   return (
-    <Link href={href} onClick={onClick} className={className}>
+    <Link
+      href={href}
+      onClick={onClick}
+      aria-current={isActive ? "page" : undefined}
+      className={className}
+    >
       {label}
     </Link>
   )
@@ -110,7 +119,7 @@ function MobileMenuButton({
       aria-label={label}
       aria-expanded={open}
       onClick={onToggle}
-      className="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-(--radius-tags) text-(--color-accent-primary) hover:text-(--color-ghost-white) hover:bg-(--color-pitch-black) dark:hover:bg-(--color-ghost-white) dark:hover:text-(--color-pitch-black) transition-colors"
+      className="md:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-(--color-text-muted) hover:text-(--color-text-primary) hover:bg-(--color-bg-surface)/70 transition-colors cursor-pointer"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -147,18 +156,17 @@ function Logo(): React.ReactElement {
       href="/"
       className="flex items-center gap-2 sm:gap-2.5 md:gap-3 hover:opacity-80 transition-opacity min-w-0"
     >
-      <div className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 lg:w-9 lg:h-9 shrink-0 relative logo-halo">
+      <div className="logo-halo w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 shrink-0 relative">
         <Image
           src="/images/logo.gif"
           alt=""
           fill
           className="object-contain"
-          priority
-          sizes="(max-width: 640px) 20px, (max-width: 768px) 24px, 28px"
+          sizes="(max-width: 640px) 24px, (max-width: 768px) 28px, 32px"
           unoptimized
         />
       </div>
-      <span className="text-sm sm:text-base md:text-lg font-semibold text-(--color-text-primary) tracking-tighter truncate -mt-0.5">
+      <span className="text-sm sm:text-base md:text-lg font-semibold text-(--color-text-primary) tracking-tighter truncate">
         {siteConfig.shortName}
       </span>
     </Link>
@@ -166,7 +174,8 @@ function Logo(): React.ReactElement {
 }
 
 /**
- * Fixed header with logo, navigation, theme toggle, and mobile menu.
+ * Bar-less header with logo, typographic navigation, controls, and mobile menu.
+ * Sits directly on the page canvas: no sticky pill, background, border, or shadow.
  */
 export function NavBar(): React.ReactElement {
   const pathname = usePathname()
@@ -181,26 +190,31 @@ export function NavBar(): React.ReactElement {
     setMobileOpen(false)
   }
 
-  // Close menu when clicking anywhere on the page, except inside the dropdown itself.
+  const toggleMobile = useCallback(() => setMobileOpen((open) => !open), [])
+  const closeMobile = useCallback(() => setMobileOpen(false), [])
+
+  // Close menu when clicking anywhere on the page, except inside the dropdown
+  // itself or its trigger; Escape also closes it.
   useClickOutside(
     mobileOpen,
     ["mobile-menu-dropdown", "mobile-menu-trigger"],
-    () => setMobileOpen(false)
+    closeMobile
   )
 
-  const toggleMobile = (): void => setMobileOpen((open) => !open)
-  const closeMobile = (): void => setMobileOpen(false)
-
   return (
-    <header className="sticky top-3 z-50 mx-3 sm:mx-4 md:mx-6 rounded-lg border border-(--color-border-default) bg-(--color-bg-primary) shadow-(--shadow-xl)">
-      <div className="flex items-center justify-between h-(--navbar-height-mobile) sm:h-(--navbar-height) px-3 sm:px-4 md:px-6 w-full">
+    <header className="relative z-40 w-full">
+      <div className="mx-auto flex h-(--navbar-height-mobile) sm:h-(--navbar-height) w-full items-center justify-between px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3">
         <Logo />
 
-        <div className="flex items-center gap-1 sm:gap-2 md:gap-4">
+        <div className="flex items-center gap-1 sm:gap-1.5">
           <nav className="hidden md:flex items-center gap-1">
             <NavList pathname={pathname} dict={dict} />
           </nav>
 
+          <span
+            aria-hidden="true"
+            className="hidden md:inline-block h-3.5 w-px bg-(--color-border-default)/60 mx-1.5"
+          />
           <LanguageSwitcher />
           <ThemeToggle />
 
@@ -213,13 +227,13 @@ export function NavBar(): React.ReactElement {
           />
         </div>
       </div>
-      {/* Mobile menu dropdown - positioned absolutely to overlay content */}
+      {/* Mobile menu dropdown - frosted popover floating over the canvas */}
       {mobileOpen && (
         <nav
           id="mobile-menu-dropdown"
-          className="md:hidden absolute top-[calc(100%+8px)] right-0 min-w-50 bg-(--color-bg-secondary) border border-(--color-border-default) rounded-(--radius-cards) shadow-lg z-50"
+          className="md:hidden absolute top-[calc(100%+4px)] right-4 sm:right-6 lg:right-8 min-w-50 bg-(--color-bg-elevated)/92 backdrop-blur-xl border border-(--color-border-default)/80 rounded-lg shadow-xl z-50 animate-fade-in"
         >
-          <div className="flex flex-col p-2 gap-1">
+          <div className="flex flex-col p-1.5 gap-0.5">
             <NavList
               pathname={pathname}
               dict={dict}

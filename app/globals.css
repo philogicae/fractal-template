@@ -11,9 +11,10 @@
  *
  * Principles:
  * - Dark Mode: Pitch black (#08090a) canvas + Neon Lime (#a3e635) + Cyan (#06b6d4) accents
- * - Light Mode: Sky White (#f0f9ff) canvas; the navbar carries a soft
- *   sky-to-azure wash (Sky White → Cloud Light → Azure Mist) with
- *   Deep Ocean (#0c4a6e) text, plus Turquoise (#06b6d4) accents
+ * - Light Mode: Sky White (#f0f9ff) canvas with Deep Ocean (#0c4a6e)
+ *   text and Turquoise (#06b6d4) accents
+ * - Header and footer are bar-less: no background fill, border, shadow,
+ *   or sticky pill - both sit directly on the page canvas
  * - Typography: Inter Variable with tight tracking
  * - Shapes: 6px radius, compact density
  * - Accents: Paired complementary colors for beautiful gradients
@@ -184,8 +185,8 @@ html.dark {
   --section-gap: 24px;
   --card-padding: 12px;
   --page-max-width: 1200px;
-  --navbar-height: 48px;
-  --navbar-height-mobile: 44px;
+  --navbar-height: 56px;
+  --navbar-height-mobile: 52px;
 
   /* ----------------------------------------
      Border Radius
@@ -319,109 +320,16 @@ html:not(.dark) {
   letter-spacing: var(--tracking-heading-lg);
 }
 
-/* Logo GIF is white-on-transparent: leave it untouched on the dark navbar,
-   but in light mode invert the glyph so it reads against the light wash
-   (same deep-ocean contrast as the nav text below). */
+/* Logo GIF is white-on-transparent: leave it untouched on the dark canvas,
+   and in light mode filter it to deep-ocean ink so it reads against Sky
+   White (same contrast as the nav text). */
 .logo-halo img {
   filter: none;
 }
 
 html:not(.dark) .logo-halo img {
-  filter: invert(1);
-}
-
-/* Navbar in light mode - soft sky-to-azure wash matching the white/teal theme */
-html:not(.dark) header {
-  background: linear-gradient(
-    100deg,
-    var(--color-sky-white) 0%,
-    var(--color-cloud-light) 45%,
-    var(--color-azure-mist) 100%
-  );
-}
-
-/* Logo and nav text: deep ocean for contrast on the light wash */
-html:not(.dark) header > div > a span {
-  color: var(--color-deep-ocean);
-}
-html:not(.dark) header > div > div button,
-html:not(.dark) header > div > div nav a {
-  color: var(--color-deep-ocean);
-}
-
-html:not(.dark) header > div > div svg {
-  stroke: currentColor;
-}
-
-/* Light mode nav hover: subtle surface fill with primary text (excluding theme toggle) */
-html:not(.dark) header > div > div nav a:hover,
-html:not(.dark) header > div > div button:not(.theme-toggle):hover {
-  background-color: var(--color-bg-surface);
-  color: var(--color-text-primary);
-}
-
-html:not(.dark) .lang-switcher:hover {
-  background-color: var(--color-bg-surface);
-  color: var(--color-text-primary);
-}
-
-/* Active nav pill: surface bg with primary text */
-html:not(.dark) header > div > div nav a.bg-\(--color-bg-surface\) {
-  background-color: var(--color-bg-surface);
-  color: var(--color-text-primary);
-}
-
-/* Dark mode nav hover: surface fill with primary text (excluding theme toggle) */
-html.dark header > div > div nav a:hover,
-html.dark header > div > div button:not(.theme-toggle):hover {
-  background-color: var(--color-bg-surface);
-  color: var(--color-text-primary);
-}
-
-html.dark .lang-switcher:hover {
-  background-color: var(--color-bg-surface);
-  color: var(--color-text-primary);
-}
-
-/* Theme toggle specific: high contrast swap in light mode */
-html:not(.dark) header > div > div > button.theme-toggle:hover {
-  background-color: var(--color-pitch-black);
-  color: var(--color-ghost-white);
-}
-
-/* Soft gradient edges for navbar and footer */
-header::after,
-footer::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1px;
-  pointer-events: none;
-}
-
-header::after {
-  bottom: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--color-border-default) 10%,
-    var(--color-border-default) 90%,
-    transparent 100%
-  );
-  opacity: 0.6;
-}
-
-footer::after {
-  top: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--color-border-default) 10%,
-    var(--color-border-default) 90%,
-    transparent 100%
-  );
-  opacity: 0.4;
+  filter: brightness(0.5) sepia(1) saturate(4) hue-rotate(188deg)
+    brightness(0.32);
 }
 
 /* ============================================

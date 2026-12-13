@@ -99,8 +99,9 @@ describe("NavBar", () => {
       dict.nav.playground
     )
     const home = anchorWithText(desktopNav(probe.container), "/", dict.nav.home)
-    expect(active.classList.contains("bg-(--color-bg-surface)")).toBe(true)
-    expect(home.classList.contains("bg-(--color-bg-surface)")).toBe(false)
+    expect(active.getAttribute("aria-current")).toBe("page")
+    expect(active.classList.contains("text-(--color-text-primary)")).toBe(true)
+    expect(home.getAttribute("aria-current")).toBeNull()
     probe.unmount()
   })
 
