@@ -44,7 +44,7 @@ Keep unless you have a reason to drop them:
 
 ## Setup
 
-Requirements: Node.js 26+, pnpm 12+. The CI and Dockerfile pin Node 26 and pnpm 12.29.0.
+Requirements: Node.js 26+, pnpm 12+. The CI and Dockerfile pin Node 26 and pnpm 12.30.1.
 
 ```bash
 pnpm dev           # Turbopack, 0.0.0.0:3000
