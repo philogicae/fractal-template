@@ -75,6 +75,12 @@ describe("app/playground/page", () => {
     expect(probe.container.textContent).toContain(t.subtitle)
     expect(probe.container.textContent).toContain(t.stateSection)
     expect(probe.container.textContent).toContain(t.apiSection)
+    const headings = [...probe.container.querySelectorAll("h2")]
+    expect(headings).toHaveLength(2)
+    for (const heading of headings) {
+      expect(heading.className).toContain("min-w-0")
+      expect(heading.className).toContain("flex-1")
+    }
     expect(probe.container.textContent).toContain(
       t.apiCount.replace("{count}", "3")
     )

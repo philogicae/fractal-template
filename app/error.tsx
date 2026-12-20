@@ -56,7 +56,7 @@ export default function ErrorBoundary({
                 <line x1="9" y1="9" x2="15" y2="15" />
               </svg>
             </div>
-            <div>
+            <div className="min-w-0 flex-1">
               <JusticeText
                 as="h2"
                 className="text-base sm:text-lg font-semibold text-(--color-text-primary)"

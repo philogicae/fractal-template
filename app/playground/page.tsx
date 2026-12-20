@@ -273,7 +273,7 @@ export default function PlaygroundPage(): React.ReactElement {
           <div className="flex items-center justify-between flex-wrap gap-1 sm:gap-2 mb-2">
             <JusticeText
               as="h2"
-              className="text-sm sm:text-base md:text-lg font-semibold text-(--color-text-primary)"
+              className="min-w-0 flex-1 text-sm sm:text-base md:text-lg font-semibold text-(--color-text-primary)"
             >
               {t.stateSection}
             </JusticeText>
@@ -311,7 +311,7 @@ export default function PlaygroundPage(): React.ReactElement {
           <div className="flex items-center justify-between flex-wrap gap-1 mb-2">
             <JusticeText
               as="h2"
-              className="text-xs sm:text-base md:text-lg font-semibold text-(--color-text-primary)"
+              className="min-w-0 flex-1 text-xs sm:text-base md:text-lg font-semibold text-(--color-text-primary)"
             >
               {t.apiSection}
             </JusticeText>

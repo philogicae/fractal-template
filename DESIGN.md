@@ -355,7 +355,11 @@ custom solver imitation or hyphenation).
   `ResizeObserver` width changes are rAF-coalesced, reusing `Prepared`
   measurements and cached layouts across widths; all observers/listeners are
   cleaned up. There is no hydration mismatch and no container/parent horizontal
-  overflow.
+  overflow. Shrink-to-fit containers whose width comes from their content (such
+  as `w-fit` chat bubbles or auto-width flex items) must either opt out via
+  `data-justice="off"` / `enabled={false}` with native wrapping, or take a
+  definite flex size (`min-w-0 flex-1`) so solved nowrap line widths cannot feed
+  back through `ResizeObserver`.
 - **Rendering and semantics:** each solved line is a `justice-line` block span
   with nowrap and per-line word spacing, tracking and opening offset supplied as
   CSS custom properties; the original semantic element and inline wrappers
