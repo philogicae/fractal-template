@@ -6,7 +6,10 @@ export default defineConfig({
     tsconfigPaths: true,
     alias: {
       // Next aliases `server-only` internally; point tests at a no-op stub.
-      "server-only": resolve(import.meta.dirname, "app/test/stubs/server-only.ts"),
+      "server-only": resolve(
+        import.meta.dirname,
+        "app/test/stubs/server-only.ts"
+      ),
     },
   },
   test: {
@@ -22,12 +25,8 @@ export default defineConfig({
       provider: "v8",
       all: true,
       include: ["app/**/*.{ts,tsx}"],
-      exclude: [
-        "app/**/*.test.{ts,tsx}",
-        "app/test/**",
-        "app/globals.css",
-      ],
-      reporter: process.env.CI ? ["text", "json-summary"] : ["text"],
+      exclude: ["app/**/*.test.{ts,tsx}", "app/test/**", "app/globals.css"],
+      reporter: process.env.CI ? ["text", "json-summary", "lcov"] : ["text"],
       // Every shipped file is expected to stay fully covered. Relax these
       // when adding code that cannot be meaningfully unit-tested.
       thresholds: {

@@ -1,7 +1,7 @@
 ---
 name: fractal-template-bootstrap
 description: Bootstrap a new project from philogicae/fractal-template. Covers cloning, the repository tour, customization, demo cleanup, and hand-off checks.
-license: MIT
+license: MITNC-1.0
 notes: Content negotiation - raw markdown for agents/curl, styled HTML for browsers. Force markdown with ?raw=1 (e.g. /skill.md?raw=1).
 metadata:
   author: philogicae
@@ -56,6 +56,7 @@ Requirements: **Node.js 26+**, **pnpm 12+**.
 │   ├── components/              # Container, Skeleton, ThemeToggle, LanguageSwitcher (keep)
 │   │                            # FeatureCard, StatusBadge (demo)
 │   ├── config/site.ts           # Identity, nav (labelKey), socials, theme colors
+│   ├── fonts/                   # Self-hosted Inter + IBM Plex Mono (OFL licences)
 │   ├── i18n/                    # Registry, dictionaries, server helpers, LocaleProvider
 │   ├── layout/                  # Navbar, Footer
 │   ├── playground/              # DEMO page + state.ts reducer - delete
@@ -159,7 +160,7 @@ Then:
 - Next.js 16 App Router + Turbopack; React 19 Server Components by default
 - TypeScript strict: explicit return types on exports, `interface` for objects, `type` for unions
 - Tailwind 4 CSS-first, no `tailwind.config`; `cn()` from `@utils/tw`
-- Biome 2: `pnpm lint` = `biome check --write app --unsafe`
+- Biome 2: `pnpm lint` = `biome check --write --unsafe`
 - pnpm 12, committed lockfile
 
 **HeroUI v3**

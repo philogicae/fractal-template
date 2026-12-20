@@ -50,7 +50,7 @@ export const siteConfig = {
     "Biome",
   ],
   url: "https://fractal-template.binaryeyelabs.xyz",
-  license: "MIT License",
+  license: "MITNC-1.0",
   author: "BinaryEyeLabs",
   themeColor: {
     light: "#ffffff", // Pure White canvas

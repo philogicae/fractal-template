@@ -1,2 +1,54 @@
+packages:
+  - "."
+
+minimumReleaseAge: 4320
+minimumReleaseAgeStrict: true
+trustPolicy: no-downgrade
+
 allowBuilds:
   sharp: true
+
+minimumReleaseAgeExclude:
+  # Versions already locked before the 3-day cooldown was enforced.
+  - "@floating-ui/core@1.8.1"
+  - "@floating-ui/dom@1.8.1"
+  - "@floating-ui/utils@0.2.13"
+  - "@next/env@16.5.3"
+  - "@next/swc-darwin-arm64@16.5.3"
+  - "@next/swc-darwin-x64@16.5.3"
+  - "@next/swc-linux-arm64-gnu@16.5.3"
+  - "@next/swc-linux-arm64-musl@16.5.3"
+  - "@next/swc-linux-x64-gnu@16.5.3"
+  - "@next/swc-linux-x64-musl@16.5.3"
+  - "@next/swc-win32-arm64-msvc@16.5.3"
+  - "@next/swc-win32-x64-msvc@16.5.3"
+  - "@typescript/typescript-aix-ppc64@7.1.2"
+  - "@typescript/typescript-android-arm64@7.1.2"
+  - "@typescript/typescript-darwin-arm64@7.1.2"
+  - "@typescript/typescript-darwin-x64@7.1.2"
+  - "@typescript/typescript-freebsd-arm64@7.1.2"
+  - "@typescript/typescript-freebsd-x64@7.1.2"
+  - "@typescript/typescript-linux-arm64@7.1.2"
+  - "@typescript/typescript-linux-arm@7.1.2"
+  - "@typescript/typescript-linux-loong64@7.1.2"
+  - "@typescript/typescript-linux-mips64el@7.1.2"
+  - "@typescript/typescript-linux-ppc64@7.1.2"
+  - "@typescript/typescript-linux-riscv64@7.1.2"
+  - "@typescript/typescript-linux-s390x@7.1.2"
+  - "@typescript/typescript-linux-x64@7.1.2"
+  - "@typescript/typescript-netbsd-arm64@7.1.2"
+  - "@typescript/typescript-netbsd-x64@7.1.2"
+  - "@typescript/typescript-openbsd-arm64@7.1.2"
+  - "@typescript/typescript-openbsd-x64@7.1.2"
+  - "@typescript/typescript-sunos-x64@7.1.2"
+  - "@typescript/typescript-win32-arm64@7.1.2"
+  - "@typescript/typescript-win32-x64@7.1.2"
+  - baseline-browser-mapping@2.11.45
+  - caniuse-lite@1.0.30001835
+  - magic-string@1.5.1
+  - next@16.5.3
+  - typescript@7.1.2
+
+onlyBuiltDependencies:
+  - "@heroui/shared-utils"
+  - sharp

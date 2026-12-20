@@ -3,8 +3,9 @@
 [![Node](https://img.shields.io/badge/node-26%2B-blue)](https://nodejs.org)
 [![pnpm](https://img.shields.io/badge/pnpm-12%2B-blue)](https://pnpm.io)
 [![Actions status](https://github.com/philogicae/fractal-template/actions/workflows/ci-cd.yml/badge.svg?cache-control=no-cache)](https://github.com/philogicae/fractal-template/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-6E56CF)](https://deepwiki.com/philogicae/fractal-template)
+[![Built with Fractal](public/badge-fractal.svg)](https://fractal-template.binaryeyelabs.xyz/)
 
 A modern Next.js template with HeroUI, Tailwind CSS, TypeScript, Biome, and a provider-based i18n layer.
 
@@ -44,7 +45,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `pnpm dev` | Dev server with Turbopack on `0.0.0.0:3000` |
 | `pnpm build` | Production build |
 | `pnpm start` | Production server |
-| `pnpm lint` | Biome check + auto-fix (`app/` only) |
+| `pnpm lint` | Biome check + auto-fix |
 | `pnpm test` | Vitest run |
 | `pnpm test:coverage` | Vitest run with the 100 % coverage gate |
 | `pnpm test:watch` | Vitest watch mode |
@@ -152,12 +153,13 @@ docker compose up --build   # http://localhost:3000
 
 ### CI
 
-`.github/workflows/ci-cd.yml` runs `lint` (`pnpm biome ci app`) → `build` → `tests` (`pnpm test:coverage`, coverage table in the job summary) on every push.
+`.github/workflows/ci-cd.yml` runs two parallel jobs on pushes to `main` touching app/config paths: `App · Checks & build ⚡` (`pnpm biome ci .` then `pnpm build` with cached `.next/cache`) and `App · Tests & coverage 🧪` (`pnpm exec vitest run --coverage`, coverage table in the job summary + lcov/summary artifacts).
 
 ### Production hardening (`next.config.mjs`)
 
 - Security headers: HSTS, X-DNS-Prefetch-Control, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy.
 - Images: AVIF/WebP, 24 h cache, strict per-image CSP for SVG.
+- Self-hosted Inter (variable 100–900) and IBM Plex Mono (400/500) from `app/fonts/` via `next/font/local`, with OFL licences included.
 - `output: "standalone"` off Vercel, `optimizePackageImports` for HeroUI, compression, 1-week `/images` and `/fonts` caching.
 - No page-level CSP is set - add one if your app needs it.
 
@@ -184,4 +186,4 @@ No other variable is read by the code. Add yours to [`.env.example`](./.env.exam
 
 ## License
 
-MIT License
+MITNC-1.0. See [LICENSE](./LICENSE).

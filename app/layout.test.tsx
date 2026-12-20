@@ -3,11 +3,10 @@ import { getDictionary } from "@i18n/config"
 import { renderToStaticMarkup } from "react-dom/server"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
-vi.mock("next/font/google", () => ({
-  Inter: () => ({ variable: "--font-sans", className: "inter" }),
-  IBM_Plex_Mono: () => ({
-    variable: "--font-mono",
-    className: "ibm-plex-mono",
+vi.mock("next/font/local", () => ({
+  default: (options: { variable?: string }) => ({
+    variable: options.variable,
+    className: options.variable === "--font-sans" ? "inter" : "ibm-plex-mono",
   }),
 }))
 vi.mock("@vercel/analytics/next", () => ({

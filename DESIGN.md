@@ -4,7 +4,7 @@
 
 **Theme:** dark + light variants
 
-A sophisticated interface with two distinct personalities. In dark mode, pitch black creates an immersive, professional command center canvas punctuated by neon lime and cyan accents - high contrast, high energy, developer-tool aesthetic. In light mode, sky white provides a fresh, airy background anchored by turquoise accents. Header, content, and footer sit directly on one continuous canvas: there are no top or bottom bars. Both modes share Inter typography (static weights, tight tracking) and compact 6px-radius components.
+A sophisticated interface with two distinct personalities. In dark mode, pitch black creates an immersive, professional command center canvas punctuated by neon lime and cyan accents - high contrast, high energy, developer-tool aesthetic. In light mode, sky white provides a fresh, airy background anchored by turquoise accents. Header, content, and footer sit directly on one continuous canvas: there are no top or bottom bars. Both modes share Inter variable typography (100–900, tight tracking) and compact 6px-radius components.
 
 ## Tokens - Colors
 
@@ -97,7 +97,8 @@ A sophisticated interface with two distinct personalities. In dark mode, pitch b
 
 ### Inter - All UI text including headings, body text, and interactive elements
 
-**Loaded weights:** 300, 400, 500, 600, 700 (static weights via `next/font`, see `app/layout.tsx`)  
+**Source:** self-hosted `next/font/local` (`app/fonts/InterVariable.woff2`, OFL licence)  
+**Loaded weights:** variable 100–900 (see `app/layout.tsx`)  
 **Sizes:** 10px, 13px, 14px, 16px, 17px, 24px, 32px, 48px, 72px  
 **Line height:** 1.0–1.47  
 **Letter spacing:** -0.22px to -0.1px  
@@ -107,7 +108,8 @@ A sophisticated interface with two distinct personalities. In dark mode, pitch b
 
 ### IBM Plex Mono - Code snippets, technical details, data displays
 
-**Loaded weights:** 400, 500 (static weights via `next/font`, see `app/layout.tsx`)  
+**Source:** self-hosted `next/font/local` (`app/fonts/IBMPlexMono-400.woff2`, `IBMPlexMono-500.woff2`, OFL licence)  
+**Loaded weights:** 400, 500 (see `app/layout.tsx`)  
 **Substitute:** JetBrains Mono, SFMono-Regular, Menlo  
 **Sizes/line height:** No mono size tokens exist - mono text is applied ad hoc via Tailwind's `font-mono` plus arbitrary size/leading classes per component.  
 **Role:** Monospace signals machine-generated or technical content within prose. Used for API responses, code blocks, and inline technical annotations.
@@ -217,6 +219,7 @@ A sophisticated interface with two distinct personalities. In dark mode, pitch b
 **Role:** Top-level navigation - logo, nav links, language switcher, theme toggle, mobile menu
 
 - `.site-header` equivalent: `relative z-40 w-full` with **no** background, border, shadow, or sticky pill - it sits directly on the page canvas
+- The page canvas is a single fixed full-viewport `BackgroundDecor` layer (`app/layout.tsx`, `z-0`) with the 80px grid + radial glow, shared behind header, main content and footer; never add a header/footer band background or page-local backdrop
 - Height: `--navbar-height` (56px desktop) / `--navbar-height-mobile` (52px mobile); row padding `px-4 sm:px-6 lg:px-8 pt-2 sm:pt-3`
 - Nav links: `text-xs font-medium tracking-[-0.13px]`, transparent hit targets with `rounded-md`; **active** = primary text plus a 1px `--color-accent-primary` underline (`after:` pseudo-element); inactive = `--color-text-muted` with a soft surface hover
 - A thin vertical hairline (`h-3.5 w-px bg-(--color-border-default)/60`) separates the desktop nav from the controls

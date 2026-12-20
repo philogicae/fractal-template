@@ -1,85 +1,94 @@
-name: CI-CD
+name: Fractal Template · CI
+
+permissions:
+  contents: read
 
 on:
   push:
     branches:
-      - "**"
+      - main
+    paths:
+      - "app/**"
+      - "public/**"
+      - "SKILL.md"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "next.config.mjs"
+      - "postcss.config.mjs"
+      - "biome.json"
+      - "vitest.config.js"
+      - "tsconfig.json"
+      - ".npmrc"
+      - ".github/scripts/**"
+      - ".github/workflows/ci-cd.yml"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  lint:
-    name: Next.js checks ⚡
+  checks:
+    name: App · Checks & build ⚡
     runs-on: ubuntu-slim
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: actions/checkout@v7.0.1
+      - name: Setup pnpm & Node.js
+        uses: pnpm/setup@v3.2.0
         with:
-          version: 12.30.1
-          run_install: false
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 26
-          cache: pnpm
+          runtime: node@26
+          cache: true
+          cache-dependency-path: pnpm-lock.yaml
+          install: false
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --prefer-offline
       - name: Run Biome CI
-        run: pnpm biome ci app
-
-  build:
-    name: Next.js build 🏗️
-    needs: lint
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
-        with:
-          version: 12.30.1
-          run_install: false
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 26
-          cache: pnpm
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile --prefer-offline
+        # biome.json includes "**" (whole project) - match `pnpm lint` scope.
+        run: pnpm biome ci .
       - name: Restore Next.js cache
-        uses: actions/cache@v6
+        uses: actions/cache@v6.1.0
         with:
           path: .next/cache
-          key: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: next-${{ runner.os }}-
+          key: next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ github.sha }}
+          restore-keys: |
+            next-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}-
+            next-${{ runner.os }}-
       - name: Build Next.js app
         run: pnpm build
 
   tests:
-    name: Run vitest 🧪
-    needs: build
+    name: App · Tests & coverage 🧪
     runs-on: ubuntu-slim
+    timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: actions/checkout@v7.0.1
+      - name: Setup pnpm & Node.js
+        uses: pnpm/setup@v3.2.0
         with:
-          version: 12.30.1
-          run_install: false
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 26
-          cache: pnpm
+          runtime: node@26
+          cache: true
+          cache-dependency-path: pnpm-lock.yaml
+          install: false
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --prefer-offline
       - name: Run Vitest with coverage
-        run: pnpm test:coverage
+        run: >-
+          pnpm exec vitest run --coverage
+          --coverage.reporter=text
+          --coverage.reporter=json-summary
+          --coverage.reporter=lcov
       - name: Publish coverage summary
         if: always()
         run: node .github/scripts/coverage-summary.mjs
+      - name: Upload coverage artifacts
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: app-coverage
+          path: |
+            ./coverage/lcov.info
+            ./coverage/coverage-summary.json
+          if-no-files-found: warn

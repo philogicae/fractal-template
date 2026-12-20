@@ -6,34 +6,6 @@ import { getCurrentDictionary } from "@i18n/server"
 import Link from "next/link"
 
 /**
- * Background grid pattern with subtle Linear-style glow.
- */
-function BackgroundDecor(): React.ReactElement {
-  return (
-    <div
-      aria-hidden="true"
-      className="absolute inset-0 overflow-hidden pointer-events-none"
-    >
-      <div
-        className="absolute inset-0 opacity-[0.02]"
-        style={{
-          backgroundImage: `linear-gradient(var(--color-accent-primary) 1px, transparent 1px),
-            linear-gradient(90deg, var(--color-accent-primary) 1px, transparent 1px)`,
-          backgroundSize: "80px 80px",
-        }}
-      />
-      <div
-        className="absolute left-1/2 top-[-10%] h-[500px] w-[500px] -translate-x-1/2 rounded-full blur-3xl opacity-[0.15]"
-        style={{
-          background:
-            "radial-gradient(circle, var(--color-accent-primary) 0%, transparent 70%)",
-        }}
-      />
-    </div>
-  )
-}
-
-/**
  * CSS-based entrance animation wrapper with reduced motion support.
  */
 function AnimatedSection({
@@ -89,8 +61,6 @@ export default async function LandingPage(): Promise<React.ReactElement> {
 
   return (
     <div className="relative w-full flex-1 flex flex-col">
-      <BackgroundDecor />
-
       <section className="relative w-full flex-1 flex flex-col justify-center px-4 py-8 sm:py-12">
         <Container size="md">
           <AnimatedSection delay={100} className="mb-4 sm:mb-6">

@@ -6,10 +6,40 @@ import { NavBar } from "@layout/Navbar"
 import { Analytics } from "@vercel/analytics/next"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import type { Metadata, Viewport } from "next"
-import { IBM_Plex_Mono, Inter } from "next/font/google"
+import localFont from "next/font/local"
 import { Providers } from "./providers"
 
 const isVercel = !!process.env.VERCEL
+
+/**
+ * Full-viewport page background: subtle grid + Linear-style glow rendered
+ * behind the bar-less header, main content and footer so the canvas is one
+ * continuous surface from top to bottom on every route.
+ */
+function BackgroundDecor(): React.ReactElement {
+  return (
+    <div
+      aria-hidden="true"
+      className="fixed inset-0 z-0 overflow-hidden pointer-events-none"
+    >
+      <div
+        className="absolute inset-0 opacity-[0.02]"
+        style={{
+          backgroundImage: `linear-gradient(var(--color-accent-primary) 1px, transparent 1px),
+            linear-gradient(90deg, var(--color-accent-primary) 1px, transparent 1px)`,
+          backgroundSize: "80px 80px",
+        }}
+      />
+      <div
+        className="absolute left-1/2 top-[-10%] h-[500px] w-[500px] -translate-x-1/2 rounded-full blur-3xl opacity-[0.15]"
+        style={{
+          background:
+            "radial-gradient(circle, var(--color-accent-primary) 0%, transparent 70%)",
+        }}
+      />
+    </div>
+  )
+}
 
 /**
  * Root layout for the Next.js application.
@@ -17,25 +47,36 @@ const isVercel = !!process.env.VERCEL
  * Uses Linear design system: Inter for UI, IBM Plex Mono for code.
  */
 
-const inter = Inter({
-  subsets: ["latin"],
+const inter = localFont({
+  src: "./fonts/InterVariable.woff2",
   variable: "--font-sans",
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "100 900",
+  style: "normal",
   preload: true,
   display: "swap",
-  adjustFontFallback: true,
+  adjustFontFallback: "Arial",
 })
 
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
+const ibmPlexMono = localFont({
+  src: [
+    {
+      path: "./fonts/IBMPlexMono-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/IBMPlexMono-500.woff2",
+      weight: "500",
+      style: "normal",
+    },
+  ],
   variable: "--font-mono",
-  weight: ["400", "500"],
   // Mono is only used by technical payloads in the playground/error views,
   // below the fold. Preloading it triggers "preloaded but not used" warnings;
   // load it on demand instead.
   preload: false,
   display: "swap",
-  adjustFontFallback: true,
+  adjustFontFallback: "Arial",
 })
 
 export const metadata: Metadata = {
@@ -128,6 +169,7 @@ export default async function RootLayout({
         )}
       </head>
       <body className="antialiased">
+        <BackgroundDecor />
         <Providers locale={locale} dict={dict}>
           <NavBar />
           <main>{children}</main>

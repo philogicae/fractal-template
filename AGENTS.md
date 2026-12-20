@@ -50,7 +50,7 @@ Requirements: Node.js 26+, pnpm 12+. The CI and Dockerfile pin Node 26 and pnpm 
 pnpm dev           # Turbopack, 0.0.0.0:3000
 pnpm build         # production build
 pnpm start         # production server
-pnpm lint          # biome check --write app --unsafe
+pnpm lint          # biome check --write --unsafe
 pnpm test          # vitest run
 pnpm test:coverage # vitest run --coverage (100% thresholds)
 pnpm test:watch    # watch mode
@@ -88,7 +88,7 @@ pnpm repomix       # markdown snapshot for agents
 
 **Formatting**
 
-`pnpm lint` runs `biome check --write app --unsafe`. Run it before finishing.
+`pnpm lint` runs `biome check --write --unsafe` over the project. Run it before finishing.
 
 ## Component patterns
 
@@ -131,9 +131,9 @@ Accent:    --color-accent-primary/secondary/hover
 
 - Vitest, jsdom, path aliases from `tsconfig.json`. Tests sit next to the code as `*.test.ts(x)`.
 - Pool: `vmThreads`, `maxWorkers: 3`, so jsdom is created once per worker and vm contexts keep per-file isolation. Do not switch to `threads`/`forks` or `isolate: false` (mock identities leak across files).
-- Coverage is enforced at **100 %** (statements, branches, functions, lines) with `all: true`. CI runs `pnpm test:coverage`, so an untested file or branch fails the build. Relax the thresholds only for code that cannot be meaningfully unit-tested.
+- Coverage is enforced at **100 %** (statements, branches, functions, lines) with `all: true`. CI runs `vitest run --coverage` with text, json-summary and lcov reporters, so an untested file or branch fails the build. Relax the thresholds only for code that cannot be meaningfully unit-tested.
 - CI publishes the coverage table to the job summary via `.github/scripts/coverage-summary.mjs` (reads `json-summary`, emitted only when `process.env.CI` is set).
-- Render tests use `app/test/react.tsx` (`renderProbe`, `act`/`createRoot`) and `app/test/render.tsx` (`withLocale`/`renderWithLocale`) - no `@testing-library`. Tests mock the Next pieces they need (`next/navigation`, `next/link`, `next/image`, `next/font/google`, `next/headers`, `@i18n/actions`).
+- Render tests use `app/test/react.tsx` (`renderProbe`, `act`/`createRoot`) and `app/test/render.tsx` (`withLocale`/`renderWithLocale`) - no `@testing-library`. Tests mock the Next pieces they need (`next/navigation`, `next/link`, `next/image`, `next/font/local`, `next/headers`, `@i18n/actions`).
 - `server-only` is aliased to `app/test/stubs/server-only.ts`.
 - `biome.json` disables `correctness/noComponentHookFactories` for test files: probes intentionally close over local spies.
 - Node built-ins run outside the VM realm, so their errors fail `instanceof Error` under this pool. Use `Error.isError(error)`.
@@ -148,6 +148,7 @@ app/
 ├── components/           # Container, Skeleton, ThemeToggle, LanguageSwitcher,
 │                         #   FeatureCard (demo), StatusBadge (demo)
 ├── config/site.ts        # Brand, nav (labelKey), socials, theme colors
+├── fonts/                # Self-hosted Inter + IBM Plex Mono (OFL licences)
 ├── i18n/
 │   ├── config.ts         # Locale, Dictionary, locales, localeMeta,
 │   │                     #   hasLocale(), getDictionary()
@@ -219,6 +220,7 @@ CSS variables live in `app/globals.css`. [`DESIGN.md`](./DESIGN.md) documents th
 - `ThemeToggle` uses `resolvedTheme` + `setTheme`; `useIsClient()` avoids hydration branching.
 - `html` / `html.dark` backgrounds match the first paint (no flash). Dark is always the default; `prefers-color-scheme` is never consulted.
 - The header and footer are **bar-less**: `relative` rows directly on the page canvas, with no background, border, shadow, or sticky pill. Glass treatments are reserved for floating popovers (language and mobile menus). Keep these layout classes out of `globals.css` - components own them.
+- `BackgroundDecor` in `app/layout.tsx` renders the subtle 80px grid + radial glow as a `fixed inset-0 z-0` full-viewport layer behind the header, `<main>` (`position: relative; z-index: 2`) and footer, so the main canvas spans the entire page with no top/bottom bar bands on any route.
 - Animations (`fade-in-up`, `fade-in`) and the `prefers-reduced-motion` override live in `globals.css`.
 
 ## Utilities
@@ -238,11 +240,11 @@ import { useIsClient } from "@utils/hydration"
 
 - Server Components by default; small client boundaries.
 - `memo()` / `useCallback` / `useMemo` only for measured cost - not for zero-prop or stable-prop components. Stable menu toggle/close callbacks in `Navbar` and `LanguageSwitcher` qualify: `useClickOutside` subscribes once per open state instead of per render.
-- Inter is preloaded (all UI text); IBM Plex Mono is not (`preload: false`) because it only serves below-the-fold technical payloads. Logo `sizes` must match its rendered box widths.
+- Inter (variable 100–900) and IBM Plex Mono (400/500) are self-hosted from `app/fonts/` via `next/font/local` with their OFL licences alongside, so builds never fetch Google Fonts. Inter is preloaded (all UI text); IBM Plex Mono is not (`preload: false`) because it only serves below-the-fold technical payloads. Logo `sizes` must match its rendered box widths.
 - Select Zustand state with a selector.
 - `next.config.mjs`: standalone output (off Vercel), `optimizePackageImports` (HeroUI), AVIF/WebP with a strict image CSP, compression, 1-week `/images` + `/fonts` caching, 6 security headers. No page-level CSP - add one if needed.
 - `Dockerfile`: multi-stage, standalone bundle, non-root user, `HEALTHCHECK`.
-- CI on every push: `lint` → `build` → `tests`. The lint job runs `pnpm biome ci app` (check only, stricter than local `pnpm lint`).
+- CI on pushes to `main` touching app/config paths: two parallel jobs, `App · Checks & build ⚡` (`pnpm biome ci .` check-only + cached Next.js build) and `App · Tests & coverage 🧪` (Vitest coverage + summary/artifacts). Biome CI covers the whole project, matching `pnpm lint`.
 
 ## Environment variables
 
