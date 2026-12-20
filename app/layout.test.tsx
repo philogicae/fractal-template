@@ -63,11 +63,26 @@ describe("root layout metadata", () => {
       title: siteConfig.name,
       description: siteConfig.description,
       url: siteConfig.url,
-      images: [{ url: "/images/screenshot.jpeg", alt: siteConfig.name }],
+      images: [
+        {
+          url: "/images/screenshot.jpeg",
+          width: 2560,
+          height: 1440,
+          type: "image/jpeg",
+          alt: siteConfig.name,
+        },
+      ],
     })
     expect(metadata.twitter).toMatchObject({
       card: "summary_large_image",
-      images: ["/images/screenshot.jpeg"],
+      images: [
+        {
+          url: "/images/screenshot.jpeg",
+          width: 2560,
+          height: 1440,
+          alt: siteConfig.name,
+        },
+      ],
     })
     expect(metadata.icons).toMatchObject({
       icon: "/favicon.ico",

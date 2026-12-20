@@ -103,6 +103,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/images/screenshot.jpeg",
+        width: 2560,
+        height: 1440,
+        type: "image/jpeg",
         alt: siteConfig.name,
       },
     ],
@@ -111,7 +114,14 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.name,
     description: siteConfig.description,
-    images: ["/images/screenshot.jpeg"],
+    images: [
+      {
+        url: "/images/screenshot.jpeg",
+        width: 2560,
+        height: 1440,
+        alt: siteConfig.name,
+      },
+    ],
   },
 }
 
