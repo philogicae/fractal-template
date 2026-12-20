@@ -19,6 +19,7 @@ A modern Next.js template with HeroUI, Tailwind CSS, TypeScript, Biome, and a pr
 - **Zustand** - small stores read through selectors, no middleware required
 - **State model** - discriminated unions, derived values, request-id race guards (see [`AGENTS.md`](./AGENTS.md#state-model))
 - **Dark mode** - `next-themes`, dark by default, FOUC-safe first paint (see [`DESIGN.md`](./DESIGN.md))
+- **Typography** - paragraph-wide Justice layout (`@kitlangton/justice@0.4.0`) through centralized `JusticeProvider`/`JusticeText`, with exact font measurement, responsive re-solving and native fallbacks (see [`DESIGN.md`](./DESIGN.md#justice-typography))
 - **i18n** - server-resolved locale (cookie + `Accept-Language`), no `[lang]` segment, 12 locales shipped
 - **Tests** - Vitest + jsdom with a 100 % coverage gate
 - **Biome 2** - lint + format
@@ -60,7 +61,8 @@ Open [http://localhost:3000](http://localhost:3000).
 app/
 ├── api/hello/            # DEMO: GET/POST echo endpoint
 ├── skill.md/             # Serves SKILL.md at /skill.md (HTML for browsers, markdown for agents)
-├── components/           # Shared UI, imported per file (no barrel)
+├── components/           # Shared UI, imported per file (no barrel),
+│                         #   incl. justice/ (provider, prose block, measurement)
 ├── config/site.ts        # Brand, nav, socials, theme colors
 ├── i18n/                 # Locale registry, dictionaries, server helpers, client provider
 ├── layout/               # Navbar, Footer
@@ -70,7 +72,7 @@ app/
 ├── utils/                # tw, debounce, media-query, click-outside, hydration
 ├── globals.css           # Design tokens
 ├── layout.tsx            # Root layout (locale, fonts, metadata, analytics)
-├── providers.tsx         # next-themes + LocaleProvider
+├── providers.tsx         # next-themes + JusticeProvider + LocaleProvider
 ├── page.tsx              # Landing page
 ├── error.tsx             # Error boundary
 ├── loading.tsx           # Loading skeleton
@@ -88,6 +90,7 @@ Tests live next to the code as `*.test.ts(x)`.
 - **State model.** Mutually exclusive states are discriminated unions; async results carry a request id so a stale response cannot overwrite a newer one. Reference: `app/playground/state.ts`. Details: [`AGENTS.md`](./AGENTS.md#state-model).
 - **i18n.** `app/layout.tsx` resolves the locale from the `NEXT_LOCALE` cookie, then `Accept-Language`, then `defaultLocale`, and passes the typed dictionary to `<Providers>`. Client components read `useDict()`; Server Components read `getCurrentDictionary()`. The language switcher calls `setLocaleAction` then `router.refresh()` inside a transition.
 - **Design tokens.** `app/globals.css` is the implementation, [`DESIGN.md`](./DESIGN.md) is the documentation. Keep them in sync.
+- **Justice typography.** Readable block prose is wrapped in `JusticeText` (`app/components/justice/`) instead of raw headings/paragraphs/descriptions. `JusticeProvider` is mounted once in `app/providers.tsx`; hidden `justice-probes` spans measure exact fonts, ResizeObserver/rAF re-solve across widths, and unsupported contexts fall back to native DOM. See [`DESIGN.md`](./DESIGN.md#justice-typography) and [`AGENTS.md`](./AGENTS.md#justice-typography).
 
 ## Customization
 
@@ -98,6 +101,7 @@ The main entry points:
 - `app/config/site.ts` - name, description, URL, keywords, theme colors, nav (`labelKey`, not labels), socials.
 - `app/i18n/dictionaries/*.json` - all user-visible copy. Delete locales you do not need; add one JSON + one registry entry to add a locale.
 - `app/globals.css` + [`DESIGN.md`](./DESIGN.md) - palette, typography, spacing, radii, shadows.
+- `app/components/justice/` - shared Justice typography module; wrap readable prose in `JusticeText` and keep provider/cache logic centralized.
 - `app/page.tsx` - landing hero and demos.
 - `public/images/*`, `public/favicon.ico`, `public/robots.txt`.
 

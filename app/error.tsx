@@ -1,5 +1,6 @@
 "use client"
 
+import { JusticeText } from "@components/justice/JusticeText"
 import { Button, Card, CardContent, CardHeader } from "@heroui/react"
 import { useDict } from "@i18n/LocaleProvider"
 import { useRouter } from "next/navigation"
@@ -56,28 +57,43 @@ export default function ErrorBoundary({
               </svg>
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-semibold text-(--color-text-primary)">
+              <JusticeText
+                as="h2"
+                className="text-base sm:text-lg font-semibold text-(--color-text-primary)"
+              >
                 {t.title}
-              </h2>
-              <p className="text-xs sm:text-sm text-(--color-text-muted)">
+              </JusticeText>
+              <JusticeText
+                as="p"
+                className="text-xs sm:text-sm text-(--color-text-muted)"
+              >
                 {t.subtitle}
-              </p>
+              </JusticeText>
             </div>
           </div>
         </CardHeader>
 
         <CardContent className="p-4 sm:p-6 pt-3 sm:pt-4 space-y-3 sm:space-y-4">
           <div className="rounded-(--radius-cards) bg-(--color-bg-primary) border border-(--color-border-default) p-2.5 sm:p-3">
-            <p className="text-[10px] sm:text-xs text-(--color-text-muted) mb-1">
+            <JusticeText
+              as="p"
+              className="text-[10px] sm:text-xs text-(--color-text-muted) mb-1"
+            >
               {t.details}
-            </p>
-            <p className="text-xs sm:text-sm text-(--color-rose) font-mono break-all">
+            </JusticeText>
+            <JusticeText
+              as="p"
+              className="text-xs sm:text-sm text-(--color-rose) font-mono break-all"
+            >
               {error.message || t.unknown}
-            </p>
+            </JusticeText>
             {error.digest && (
-              <p className="text-[10px] sm:text-xs text-(--color-text-muted) mt-2">
+              <JusticeText
+                as="p"
+                className="text-[10px] sm:text-xs text-(--color-text-muted) mt-2"
+              >
                 {t.errorId}: {error.digest}
-              </p>
+              </JusticeText>
             )}
           </div>
 

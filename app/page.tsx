@@ -1,5 +1,6 @@
 import { Container } from "@components/Container"
 import { FeatureCard } from "@components/FeatureCard"
+import { JusticeText } from "@components/justice/JusticeText"
 import { siteConfig } from "@config/site"
 import type { Dictionary } from "@i18n/config"
 import { getCurrentDictionary } from "@i18n/server"
@@ -64,18 +65,24 @@ export default async function LandingPage(): Promise<React.ReactElement> {
       <section className="relative w-full flex-1 flex flex-col justify-center px-4 py-8 sm:py-12">
         <Container size="md">
           <AnimatedSection delay={100} className="mb-4 sm:mb-6">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold text-center text-(--color-text-primary) tracking-tight">
+            <JusticeText
+              as="h1"
+              className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold text-center text-(--color-text-primary) tracking-tight"
+            >
               {t.headingPrefix}{" "}
               <span className="heading-accent-gradient">{t.headingAccent}</span>
-            </h1>
+            </JusticeText>
           </AnimatedSection>
 
           <AnimatedSection delay={200} className="mb-6 sm:mb-8">
-            <p className="text-xs sm:text-sm md:text-base text-(--color-text-secondary) text-center max-w-xl mx-auto leading-relaxed px-2 tracking-[-0.13px]">
+            <JusticeText
+              as="p"
+              className="text-xs sm:text-sm md:text-base text-(--color-text-secondary) text-center max-w-xl mx-auto leading-relaxed px-2 tracking-[-0.13px]"
+            >
               {t.subtitleLine1}
               <br />
               {t.subtitleLine2}
-            </p>
+            </JusticeText>
           </AnimatedSection>
 
           <AnimatedSection delay={300} className="mb-8 sm:mb-12 md:mb-16">

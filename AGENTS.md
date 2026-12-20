@@ -17,6 +17,7 @@
 - **Lint/format**: Biome 2
 - **Package manager**: pnpm 12 (pinned via `packageManager`)
 - **Tests**: Vitest 5 + jsdom, 100 % coverage gate
+- **Typography**: readable block prose uses the Justice engine through `app/components/justice/` (`JusticeProvider` mounted once in `app/providers.tsx`); see [Justice typography](DESIGN.md#justice-typography)
 - **i18n**: provider-based (cookie + `Accept-Language`), no URL locale segment. 12 locales ship (`en`, `zh`, `es`, `ar`, `fr`, `pt`, `ru`, `ja`, `de`, `ko`, `it`, `ro`). **All user-visible text must use i18n**
 - **Theme**: `next-themes`, dark by default, light mode one toggle away
 
@@ -90,6 +91,12 @@ pnpm repomix       # markdown snapshot for agents
 
 `pnpm lint` runs `biome check --write --unsafe` over the project. Run it before finishing.
 
+**Justice typography**
+
+- Wrap readable multi-line block prose in `JusticeText` (`@components/justice/JusticeText`) instead of raw `h1`–`h6`/`p`/card description elements; it preserves the semantic tag, accepts styled inline runs, and falls back to native rendering when a block cannot be solved.
+- Do not wrap code/pre/table cells, buttons/inputs/links or other interactive chrome, or subtrees that must keep native wrapping (force with `data-justice="off"`). Centered/right copy, RTL/CJK/unsupported scripts, single-word and single-line blocks fall back natively by policy.
+- Keep provider/cache/solver code centralized in `app/components/justice/`; `JusticeProvider` is mounted once in `app/providers.tsx`, and the `justice-probes`/`justice-line` CSS hooks live in `app/globals.css`. Tests for the module live in `app/components/justice/__tests__/`.
+
 ## Component patterns
 
 - Default to Server Components; add `"use client"` only for hooks, browser APIs, or event handlers. Keep the client boundary small.
@@ -146,7 +153,8 @@ app/
 ├── api/hello/            # DEMO endpoint (+ route.test.ts)
 ├── skill.md/             # /skill.md content negotiation (HTML vs markdown)
 ├── components/           # Container, Skeleton, ThemeToggle, LanguageSwitcher,
-│                         #   FeatureCard (demo), StatusBadge (demo)
+│                         #   FeatureCard (demo), StatusBadge (demo),
+│                         #   justice/ (provider, shared prose block, measurement)
 ├── config/site.ts        # Brand, nav (labelKey), socials, theme colors
 ├── fonts/                # Self-hosted Inter + IBM Plex Mono (OFL licences)
 ├── i18n/
@@ -164,7 +172,7 @@ app/
 ├── utils/                # tw, debounce, media-query, click-outside, hydration
 ├── globals.css           # Design tokens + component classes
 ├── layout.tsx            # Root layout: locale, fonts, metadata, analytics
-├── providers.tsx         # next-themes + LocaleProvider
+├── providers.tsx         # next-themes + JusticeProvider + LocaleProvider
 ├── page.tsx              # Landing page
 ├── error.tsx / loading.tsx / not-found.tsx
 └── sitemap.ts

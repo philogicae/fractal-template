@@ -333,6 +333,60 @@ Keyframes and animation helpers in `globals.css`:
 
 ---
 
+## Justice typography
+
+Readable prose is laid out paragraph-wide with the Justice engine
+(`@kitlangton/justice@0.4.0`) through one centralized client module in
+`app/components/justice/`. `JusticeProvider` is mounted once in `Providers`; it
+shares the hidden-DOM exact-font measurement cache and invalidates it when web
+fonts finish loading. `JusticeText` is the shared semantic prose block (`p`,
+`dd`, `dt`, `li`, `blockquote`, `span`, headings, etc.) and accepts styled
+inline runs (`strong`, `em`, `code`, links, etc.) so mixed fonts are measured
+inside one paragraph-wide solve. Package defaults are used unchanged
+(`balanced` mode with bounded stretch/shrink/tracking, punctuation hanging,
+opening optical allowance, fit-aware endings and widow/adjacency penalties; no
+custom solver imitation or hyphenation).
+
+- **Measurement and layout:** hidden `justice-probes` spans inherit the exact
+  inline font/style context; word widths are batched into one hidden DOM read
+  and cached by full computed font signature + text. Visible blocks keep native
+  children on SSR/first render and enhance in a layout effect before paint;
+  offscreen blocks wait for `IntersectionObserver` (300px margin).
+  `ResizeObserver` width changes are rAF-coalesced, reusing `Prepared`
+  measurements and cached layouts across widths; all observers/listeners are
+  cleaned up. There is no hydration mismatch and no container/parent horizontal
+  overflow.
+- **Rendering and semantics:** each solved line is a `justice-line` block span
+  with nowrap and per-line word spacing, tracking and opening offset supplied as
+  CSS custom properties; the original semantic element and inline wrappers
+  (links, strong, em, code, del, etc.) are preserved around line slices.
+  Collapsible space/newline separators stay in the DOM between block lines so
+  narration, selection and copied text retain word and line separation. Hard
+  breaks and significant newlines split into independent segments; probes are
+  `aria-hidden` and never focusable. Inline images/figures, raw HTML, code/pre
+  blocks and other complex nodes keep native rendering.
+- **Fallbacks:** native children/DOM remain for disabled contexts, RTL,
+  non-Latin/Greek/Cyrillic scripts (CJK, Arabic, Hebrew, Thai, etc.), fewer than
+  two words, single-line blocks (no wrapping benefit), narrow columns under
+  160px or layouts whose natural result would need excessive word spacing,
+  centered/right/justified alignment, tracked labels, `nowrap`/`pre`/ellipsis/
+  line-clamp, non-block inline boxes, measurement/solve errors and overlong
+  unbreakable tokens (native wrapping handles URLs/code). Explicit opt-out
+  ancestors (`data-justice="off"`) and interactive/form/table/code ancestors
+  (`button`, `a`, `[role="button"]`, `label`, `input`, `textarea`, `select`,
+  `[contenteditable]`, `code`, `pre`, `kbd`, `samp`, `table`) always stay
+  native.
+- **Covered surfaces:** landing-page headings and subtitle (centered copy
+  intentionally falls back natively), playground headings, endpoint card
+  descriptions and response labels, feature-card names/descriptions, and
+  error/not-found prose. **Documented exceptions:** code/pre/kbd/samp and
+  preformatted raw data, interactive/form controls and table cells,
+  navigation/chip/status chrome, centered/right display copy, RTL and
+  unsupported scripts, and the generated static HTML `/skill.md` page, whose
+  inline stylesheet/script output sits outside the React provider.
+
+---
+
 ## Surfaces
 
 | Level | Name (Dark)    | Value     | Purpose                               |

@@ -1,3 +1,4 @@
+import { JusticeText } from "@components/justice/JusticeText"
 import { Card } from "@heroui/react"
 import { getCurrentDictionary } from "@i18n/server"
 import Link from "next/link"
@@ -36,12 +37,18 @@ export default async function NotFound(): Promise<React.ReactElement> {
           </svg>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-(--color-text-primary) mb-2 tracking-tight">
+        <JusticeText
+          as="h1"
+          className="text-3xl sm:text-4xl md:text-5xl font-bold text-(--color-text-primary) mb-2 tracking-tight"
+        >
           {t.title}
-        </h1>
-        <p className="text-xs sm:text-sm md:text-base text-(--color-text-secondary) mb-4 sm:mb-6">
+        </JusticeText>
+        <JusticeText
+          as="p"
+          className="text-xs sm:text-sm md:text-base text-(--color-text-secondary) mb-4 sm:mb-6"
+        >
           {t.message}
-        </p>
+        </JusticeText>
 
         <Link
           href="/"

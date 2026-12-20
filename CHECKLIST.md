@@ -63,11 +63,13 @@
 > **Looking for design inspiration?** Browse curated design templates at [styles.refero.design](https://styles.refero.design/).
 >
 > **Critical:** `DESIGN.md` and `app/globals.css` must always stay in sync. When you modify design tokens in `globals.css`, immediately update `DESIGN.md` to match. These are twin source-of-truth files - the CSS is the implementation, the markdown is the documentation.
+>
+> **Typography:** readable multi-line prose uses the Justice engine (`@kitlangton/justice@0.4.0`) through `app/components/justice/` - wrap prose in `JusticeText` and keep `JusticeProvider` mounted once in `app/providers.tsx`. Preserve its native fallbacks (centered/right copy, RTL/CJK/unsupported scripts, controls/tables/code, single-line/narrow blocks) as documented in `DESIGN.md#justice-typography`.
 
 - [ ] `app/page.tsx` → replace hero headline and subtitle (user-visible strings live in `app/i18n/dictionaries/*.json` under `landing.*`)
 - [ ] `app/page.tsx` → replace / prune CTA buttons (`/playground`, `/skill.md`, GitHub from `siteConfig.url`, Deploy to Vercel)
 - [ ] `app/page.tsx` → replace the `features` array (names stay in TS, descriptions live in `dict.landing.features.*`)
-- [x] [`DESIGN.md`](./DESIGN.md) → Design system reference (light/dark modes)
+- [x] [`DESIGN.md`](./DESIGN.md) → Design system reference (light/dark modes, Justice typography)
 - [x] `app/globals.css` → Design tokens with dark/light mode color variables
 - [x] `app/globals.css` → FOUC prevention with white/black background colors
 - [x] `app/globals.css` → Complete spacing scale and component classes

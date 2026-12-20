@@ -1,6 +1,7 @@
 "use client"
 
 import { Container } from "@components/Container"
+import { JusticeText } from "@components/justice/JusticeText"
 import { StatusBadge } from "@components/StatusBadge"
 import {
   Button,
@@ -80,15 +81,21 @@ const EndpointCard = memo(function EndpointCard({
       </CardHeader>
 
       <CardContent className="px-2 py-0">
-        <p className="text-[10px] sm:text-xs text-(--color-text-secondary) mb-1">
+        <JusticeText
+          as="p"
+          className="text-[10px] sm:text-xs text-(--color-text-secondary) mb-1"
+        >
           {description}
-        </p>
+        </JusticeText>
 
         {responseText !== null && (
           <div className="rounded-(--radius-cards) bg-(--color-bg-primary) border border-(--color-border-default) p-1.5 mb-1">
-            <p className="text-[9px] sm:text-[10px] uppercase tracking-wider text-(--color-text-muted) mb-0.5 font-medium">
+            <JusticeText
+              as="p"
+              className="text-[9px] sm:text-[10px] uppercase tracking-wider text-(--color-text-muted) mb-0.5 font-medium"
+            >
               {t.response}
-            </p>
+            </JusticeText>
             <pre className="text-[9px] sm:text-xs text-(--color-text-primary) overflow-auto whitespace-pre-wrap wrap-break-word max-h-20 leading-snug font-mono">
               {responseText}
             </pre>
@@ -248,19 +255,28 @@ export default function PlaygroundPage(): React.ReactElement {
     <div className="relative w-full flex-1 flex flex-col px-4 py-6 sm:py-10">
       <Container size="xl" className="flex-1 flex flex-col justify-center">
         <div className="mb-4 sm:mb-6 md:mb-8">
-          <h1 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-(--color-text-primary) mb-1 sm:mb-2">
+          <JusticeText
+            as="h1"
+            className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold text-(--color-text-primary) mb-1 sm:mb-2"
+          >
             {t.title}
-          </h1>
-          <p className="text-xs sm:text-sm md:text-base text-(--color-text-secondary) max-w-2xl">
+          </JusticeText>
+          <JusticeText
+            as="p"
+            className="text-xs sm:text-sm md:text-base text-(--color-text-secondary) max-w-2xl"
+          >
             {t.subtitle}
-          </p>
+          </JusticeText>
         </div>
 
         <section className="mb-4 sm:mb-6 md:mb-8">
           <div className="flex items-center justify-between flex-wrap gap-1 sm:gap-2 mb-2">
-            <h2 className="text-sm sm:text-base md:text-lg font-semibold text-(--color-text-primary)">
+            <JusticeText
+              as="h2"
+              className="text-sm sm:text-base md:text-lg font-semibold text-(--color-text-primary)"
+            >
               {t.stateSection}
-            </h2>
+            </JusticeText>
             <span className="text-[10px] sm:text-xs text-(--color-text-muted)">
               {t.stateHint}
             </span>
@@ -293,9 +309,12 @@ export default function PlaygroundPage(): React.ReactElement {
 
         <section>
           <div className="flex items-center justify-between flex-wrap gap-1 mb-2">
-            <h2 className="text-xs sm:text-base md:text-lg font-semibold text-(--color-text-primary)">
+            <JusticeText
+              as="h2"
+              className="text-xs sm:text-base md:text-lg font-semibold text-(--color-text-primary)"
+            >
               {t.apiSection}
-            </h2>
+            </JusticeText>
             <span className="text-[10px] sm:text-xs text-(--color-text-muted)">
               {t.apiCount.replace("{count}", String(endpointCount))}
             </span>

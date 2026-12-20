@@ -1,5 +1,6 @@
 "use client"
 
+import { JusticeProvider } from "@components/justice/JusticeProvider"
 import type { Dictionary, Locale } from "@i18n/config"
 import { LocaleProvider } from "@i18n/LocaleProvider"
 import { ThemeProvider } from "next-themes"
@@ -31,9 +32,11 @@ export function Providers({
       enableSystem={false}
       disableTransitionOnChange
     >
-      <LocaleProvider locale={locale} dict={dict}>
-        {children}
-      </LocaleProvider>
+      <JusticeProvider>
+        <LocaleProvider locale={locale} dict={dict}>
+          {children}
+        </LocaleProvider>
+      </JusticeProvider>
     </ThemeProvider>
   )
 }

@@ -191,6 +191,9 @@ importers:
       '@heroui/styles':
         specifier: ^3.2.9
         version: 3.2.9(tailwindcss@4.3.5)
+      '@kitlangton/justice':
+        specifier: 0.4.0
+        version: 0.4.0
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(next@16.5.3(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -577,6 +580,9 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@kitlangton/justice@0.4.0':
+    resolution: {integrity: sha512-e0+r+3vhzYaHiGo0avSCz6y3hScdxtAM58SicOi1T056Z6r8/ZDolyInmqZ02WxfoxWGSzO9AG5ucjCofRD0iQ==}
 
   '@next/env@16.5.3':
     resolution: {integrity: sha512-nbG6LWUHzmaOmclRdHMWDlSUXqnCcYGlnDjSWCWt5YeuKNsRec3GQaBuG6mdK1lDYPnGTm6eurl7qbI4rwadwA==}
@@ -1976,6 +1982,8 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
+
+  '@kitlangton/justice@0.4.0': {}
 
   '@next/env@16.5.3': {}
 

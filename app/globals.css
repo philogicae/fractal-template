@@ -423,3 +423,31 @@ html:not(.dark) .logo-halo img {
     transition-duration: 0.01ms;
   }
 }
+
+/* Justice typography: line blocks and hidden exact-font measurement probes. */
+.justice-probes {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  display: block;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: pre;
+  letter-spacing: 0;
+  word-spacing: 0;
+  text-align: start;
+  z-index: -1;
+}
+[data-justice-block][data-justice-state="enhanced"] {
+  white-space: normal;
+}
+.justice-line {
+  display: block;
+  white-space: nowrap;
+  letter-spacing: var(--justice-tracking, 0px);
+  word-spacing: var(--justice-word-spacing, 0px);
+  margin-left: calc(-1 * var(--justice-opening, 0px));
+}

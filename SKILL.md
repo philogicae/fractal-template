@@ -14,6 +14,7 @@ metadata:
     - React 19
     - TypeScript (strict)
     - Tailwind CSS v4 (CSS-first)
+    - @kitlangton/justice 0.4.0
     - HeroUI v3
     - Zustand
     - Biome
@@ -22,6 +23,7 @@ metadata:
     - App Router with React Server Components
     - Provider-based i18n (`NEXT_LOCALE` cookie + `Accept-Language`), 12 locales, no `[lang]` segment
     - Dark mode via `next-themes` with FOUC prevention
+    - Justice paragraph-wide typography (`JusticeProvider`/`JusticeText`) with native fallbacks
     - Typed state model (discriminated unions, request-id race guards)
     - Error boundary, loading skeleton, 404, sitemap
     - Utility hooks (`useDebounce`, `useMediaQuery`, `useClickOutside`, `useIsClient`)
@@ -55,6 +57,7 @@ Requirements: **Node.js 26+**, **pnpm 12+**.
 │   ├── skill.md/                # Serves this file at /skill.md - keep with the agent surface
 │   ├── components/              # Container, Skeleton, ThemeToggle, LanguageSwitcher (keep)
 │   │                            # FeatureCard, StatusBadge (demo)
+│   │                            # justice/ (JusticeProvider, JusticeText, measure/solver)
 │   ├── config/site.ts           # Identity, nav (labelKey), socials, theme colors
 │   ├── fonts/                   # Self-hosted Inter + IBM Plex Mono (OFL licences)
 │   ├── i18n/                    # Registry, dictionaries, server helpers, LocaleProvider
@@ -65,6 +68,7 @@ Requirements: **Node.js 26+**, **pnpm 12+**.
 │   ├── utils/                   # tw, debounce, media-query, click-outside, hydration - keep
 │   ├── globals.css              # Design tokens - customize
 │   ├── layout.tsx               # Root layout, metadata, fonts - customize
+│   ├── providers.tsx            # next-themes + JusticeProvider + LocaleProvider
 │   ├── page.tsx                 # Landing page - replace
 │   └── error.tsx / loading.tsx / not-found.tsx / sitemap.ts
 ├── public/                      # favicon, logo, robots - replace
@@ -92,6 +96,7 @@ Conventions you need up front (details in [`AGENTS.md`](./AGENTS.md)):
 - Nav entries carry a `labelKey`; add the key to `NavLabelKey` and to `dict.nav` in every locale.
 - Read copy with `useDict()` on the client and `getCurrentDictionary()` on the server.
 - `app/globals.css` and `DESIGN.md` are twin sources of truth for the design system - update both together.
+- Readable block prose uses `JusticeText` from `app/components/justice/`; `JusticeProvider` is mounted once in `app/providers.tsx`. Do not wrap code/pre, tables, controls, animated headings or static HTML routes, and preserve the native fallback policy documented in `DESIGN.md#justice-typography`.
 - Pure state modules sit next to their consumer (e.g. `app/playground/state.ts`).
 
 ## 4. Delete demo-only code
@@ -162,6 +167,11 @@ Then:
 - Tailwind 4 CSS-first, no `tailwind.config`; `cn()` from `@utils/tw`
 - Biome 2: `pnpm lint` = `biome check --write --unsafe`
 - pnpm 12, committed lockfile
+
+**Typography**
+
+- Paragraph-wide Justice layout (`@kitlangton/justice@0.4.0`) is centralized in `app/components/justice/`; `JusticeProvider` lives once in `app/providers.tsx`, with CSS hooks in `app/globals.css`.
+- Wrap readable prose in `JusticeText` (`@components/justice/JusticeText`); it preserves inline semantics and falls back natively for centered/right copy, RTL/CJK/unsupported scripts, single-word/single-line/narrow blocks, controls/tables/code and static `/skill.md`. See [`DESIGN.md`](./DESIGN.md#justice-typography).
 
 **HeroUI v3**
 

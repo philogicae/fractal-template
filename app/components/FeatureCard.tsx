@@ -1,3 +1,4 @@
+import { JusticeText } from "@components/justice/JusticeText"
 import { cn } from "@utils/tw"
 
 interface FeatureCardProps {
@@ -29,13 +30,19 @@ export function FeatureCard({
       <div className="relative text-sm sm:text-lg md:text-xl mb-0.5 sm:mb-1">
         {icon}
       </div>
-      <div className="relative font-medium text-(--color-text-primary) text-[10px] sm:text-xs leading-tight tracking-[-0.11px]">
+      <JusticeText
+        as="div"
+        className="relative font-medium text-(--color-text-primary) text-[10px] sm:text-xs leading-tight tracking-[-0.11px]"
+      >
         {name}
-      </div>
+      </JusticeText>
       {description && (
-        <div className="relative mt-0.5 sm:mt-1 text-[9px] sm:text-xs text-(--color-text-muted) leading-relaxed tracking-[-0.1px]">
+        <JusticeText
+          as="div"
+          className="relative mt-0.5 sm:mt-1 text-[9px] sm:text-xs text-(--color-text-muted) leading-relaxed tracking-[-0.1px]"
+        >
           {description}
-        </div>
+        </JusticeText>
       )}
     </div>
   )
