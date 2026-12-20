@@ -47,6 +47,8 @@ function mountProbe(locale: Locale = "en"): {
 
 describe("LocaleProvider", () => {
   beforeEach(() => {
+    // biome-ignore lint/suspicious/noDocumentCookie: clear the preference cookie between tests.
+    document.cookie = "NEXT_LOCALE=; Path=/; Max-Age=0"
     routerState.refresh.mockClear()
     vi.mocked(setLocaleAction).mockClear()
     vi.mocked(setLocaleAction).mockImplementation(async () => {})
@@ -66,6 +68,19 @@ describe("LocaleProvider", () => {
       box.current?.setLocale("de")
     })
     expect(setLocaleAction).toHaveBeenCalledWith("de")
+    expect(document.cookie).toContain("NEXT_LOCALE=de")
+    expect(routerState.refresh).toHaveBeenCalledTimes(1)
+    unmount()
+  })
+
+  it("keeps the client cookie and refreshes even when the action fails", async () => {
+    vi.mocked(setLocaleAction).mockRejectedValueOnce(new Error("blocked"))
+    const { box, unmount } = mountProbe("en")
+    await act(async () => {
+      box.current?.setLocale("fr")
+    })
+    expect(setLocaleAction).toHaveBeenCalledWith("fr")
+    expect(document.cookie).toContain("NEXT_LOCALE=fr")
     expect(routerState.refresh).toHaveBeenCalledTimes(1)
     unmount()
   })

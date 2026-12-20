@@ -7,9 +7,9 @@ import {
   type Locale,
 } from "./config"
 import { getLocaleFromAcceptLanguage } from "./get-locale"
+import { LOCALE_COOKIE } from "./locale-preference"
 
-/** Conventional cookie name - proxies / CDNs can vary cache on it. */
-export const LOCALE_COOKIE = "NEXT_LOCALE"
+export { LOCALE_COOKIE } from "./locale-preference"
 
 /** Resolve locale: `NEXT_LOCALE` cookie → `Accept-Language` → default. */
 export async function getCurrentLocale(): Promise<Locale> {

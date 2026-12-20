@@ -164,7 +164,8 @@ app/
 │   ├── get-locale.ts     # Accept-Language matcher (zero-dep)
 │   ├── server.ts         # getCurrentLocale(), getCurrentDictionary()
 │   ├── actions.ts        # setLocaleAction (NEXT_LOCALE cookie)
-│   └── LocaleProvider.tsx# useLocale(), useDict()
+│   ├── locale-preference.ts # Client-side NEXT_LOCALE mirror + cookie name
+│   └── LocaleProvider.tsx# useLocale(), useDict(); mirrors cookie before action
 ├── layout/               # Navbar.tsx, Footer.tsx
 ├── playground/           # DEMO: page.tsx + state.ts (reducer) + tests
 ├── stores/counter.ts     # DEMO store

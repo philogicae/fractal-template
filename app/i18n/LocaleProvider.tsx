@@ -10,6 +10,7 @@ import {
 } from "react"
 import { setLocaleAction } from "./actions"
 import type { Dictionary, Locale } from "./config"
+import { rememberLocale } from "./locale-preference"
 
 interface LocaleContextValue {
   locale: Locale
@@ -22,8 +23,9 @@ const LocaleContext = createContext<LocaleContextValue | null>(null)
 
 /**
  * Bridges the server-resolved `{ locale, dict }` into client components.
- * `setLocale` persists the choice (Server Action) then refreshes RSCs so
- * the whole tree re-renders with the new dictionary - no page reload.
+ * `setLocale` mirrors the choice in `NEXT_LOCALE` immediately, persists it via
+ * the Server Action (best-effort) and refreshes RSCs so the whole tree
+ * re-renders with the new dictionary.
  */
 export function LocaleProvider({
   locale,
@@ -40,8 +42,14 @@ export function LocaleProvider({
   const setLocale = useCallback(
     (next: Locale): void => {
       if (next === locale) return
+      rememberLocale(next)
       startTransition(async () => {
-        await setLocaleAction(next)
+        try {
+          await setLocaleAction(next)
+        } catch {
+          // The client-side cookie mirror already persisted the preference;
+          // still refresh so the UI updates even if the action request fails.
+        }
         router.refresh()
       })
     },
